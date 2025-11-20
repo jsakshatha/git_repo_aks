@@ -1,0 +1,48 @@
+1. If the data is multiple files, I can divide it myself. What if the data is in one file, and still heavy for my system. Here hadoop helps, even if it’s a single file it still helps you divide it into chunks
+	2. For computers to be connected in a network or multiple servers connected, there is a standard of connection. You have protocols, tcp-ip, http, depending on what transaction you can do with it. Here data storage is not the thing, this network is for communication
+	3. Data storage systems before Hadoop did exist, but these kind of connections require your system to have certain specifications. Certain OS level requirements, ram and capacity systems, that was expensive for normal enterprises. Hadoop democratized the process. It showed you how to create such big, robust systems with domestic and basic hardware.
+	4. Apple iphone is the first one to have this touch phones with full screen. But it was expensive. Its OS was different. What did android do in this process? Democratized it, android was open so
+
+android was open source, so every one could contribute to it, and could use it. 
+Now that led to development of cheaper phones with similar features as iphones.
+	5. More than price, hadoop let you use commodity hardware. And, with that everyone could afford. What is the difference?
+	6. Iphone doesn't get hotter that easily. It is more stable. But you see, these micromax and cheaper phones have issues of overheating, failures etc very quickly. Similarly, high end server based distributed storage that giants like oracle and google afforded were immune to failure. But you are using commodity hardware in hadoop which is prone to failure. How did hadoop handle it? It ensured fault tolerance by duplicating the data, thus making the system robust despite using commodity hardware that can fail. 
+	7. With the increased big data processing expectations what hadoop lacked was complex ML operations, and data manipulations. That is where spark jumped in. Spark was designed by apache to be a processing engine. It too employs distributed computing, and it ensures fault tolerance by lineage. Rdd, pyspark dataframes, are immutable. So every operation can be tracked back. 
+
+	8. Computing side, what is difference between pandas and spark:
+		1. In memory computation - Both pandas and spark do in memory computation
+		2. Then what is the difference - Pandas
+		3. Pandas does eager evaluation - Pyspark does lazy evaluation   - Lazy evaluation is a memory efficient way
+		4. Pandas does batch processing - Pyspark does similar job but as multiple small processes - More efficient
+		5. 1gb dataset - 5-6gb of ram to process it with pandas.
+		6. In case of spark, you can set a limit. Use 5gb of ram only, and if it exceeds, spill to the disk.
+
+
+///---------------zookeeper starting command:
+bin\windows\zookeeper-server-start.bat config\zookeeper.properties
+ 
+--------command to create the topics
+bin\windows\kafka-topics.bat --create --topic demo-topic --bootstrap-server localhost:9092 --partitions 3 --replication-factor 1
+
+-----command to producer
+bin\windows\kafka-console-producer.bat --broker-list localhost:9092 --topic demo-topic
+
+------command to consumer
+bin\windows\kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic demo-topic --from-beginning
+
+-----------zookeeper commnds
+cd kafka_2.13-3.9.0
+ bin\windows\zookeeper-server-start.bat config\zookeeper.properties
+ bin\windows\kafka-server-start.bat config\server.properties
+ bin\windows\kafka-topics.bat --create --topic demo1 --bootstrap-server localhost:9092 --partitions 2 --replication-factor 1
+Created topic demo1.
+PS C:\Users\kafka_2.13-3.9.0> bin\windows\kafka-console-producer.bat --broker-list localhost:9092 --topic demo1
+bin\windows\kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic demo1 --from-beginning
+
+
+docker networt create kafka-net
+
+docker pull zookeeper:3.8.4
+
+
+
